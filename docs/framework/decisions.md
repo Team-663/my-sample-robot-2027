@@ -60,6 +60,7 @@ Status values: **Accepted**, **Open**, **Superseded**.
 - **Status:** Accepted, 2026-10-27
 - **Decision:** No agent deploys code, writes NetworkTables values, or runs anything that moves the robot. Enforced with hooks and terminal approval rules, not only instructions.
 - **Phase 0 note (2026-11-25):** Until hooks land in Phase 1, enforcement is terminal auto-approve deny rules in `.vscode/settings.json` plus a human approving every agent terminal command.
+- **Phase 0 correction (2026-11-27):** Set `chat.tools.terminal.enableAutoApprove` to `false` as well as retaining the sensitive-command deny rules. Deny patterns alone do not ensure confirmation for commands outside those patterns; verify the effective prompt under team permissions and sandbox settings.
 
 ## D-016: Phase 0 simplification, Build Pieces replaced by phases
 - **Status:** Accepted, 2026-11-25. Supersedes the Build Piece sequence in Framework Section 11 and `archive/build-pieces.md`.

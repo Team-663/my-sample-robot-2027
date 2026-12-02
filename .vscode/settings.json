@@ -59,8 +59,10 @@
   ],
   "java.debug.settings.enableRunDebugCodeLens": false,
   "java.dependency.enableDependencyCheckup": false,
-  // Phase 0 agent safety (setup guide 5.5, AGENTS.md Safety): these commands are never
-  // auto-approved. Do not add "true" entries here; every agent terminal command needs a human click.
+  // Phase 0 agent safety (setup guide 5.5, AGENTS.md Safety): disable terminal-wide
+  // auto-approval so every command requires human confirmation. Keep sensitive-command
+  // deny rules as additional guardrails; do not add "true" entries.
+  "chat.tools.terminal.enableAutoApprove": false,
   "chat.tools.terminal.autoApprove": {
     "/deploy/i": false,
     "/git push.*(--force|-f\\b)/": false,

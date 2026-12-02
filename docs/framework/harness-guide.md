@@ -21,7 +21,7 @@ The **harness** is everything that steers and checks AI-assisted work in this re
 | [`.specify/memory/constitution.md`](../../.specify/memory/constitution.md) | `/speckit-plan` (constitution check), humans | During planning | Mentors | Recipe F |
 | [`.specify/templates/overrides/spec-template.md`](../../.specify/templates/overrides/spec-template.md) | `/speckit-specify` | When a spec is created | Mentors | Recipe E |
 | Reference subsystem + [`specs/000-example-roller/`](../../specs/000-example-roller/spec.md) | Copilot (copies it), students | When a plan or task points at it | Mentors (CODEOWNERS) | Recipe G |
-| [`.vscode/settings.json`](../../.vscode/settings.json) (`chat.tools.terminal.autoApprove`) | VS Code | Always | Mentors | Only to **add** deny rules. Never add `true` entries. |
+| [`.vscode/settings.json`](../../.vscode/settings.json) (`chat.tools.terminal.enableAutoApprove`, `chat.tools.terminal.autoApprove`) | VS Code | Always | Mentors | Keep terminal-wide auto-approval `false`; only add deny rules. Never add `true` entries. |
 | [`.vscode/mcp.json`](../../.vscode/mcp.json) | VS Code | When the `frc` server starts | Mentors | Adding or replacing an MCP server (needs a decision entry) |
 | [`.github/workflows/build.yml`](../../.github/workflows/build.yml) | GitHub Actions | Every PR and push to `main` | Mentors | Recipe C |
 | [`.github/pull_request_template.md`](../../.github/pull_request_template.md) | Humans | New PR | Mentors | The review process changes |
@@ -48,7 +48,7 @@ The **harness** is everything that steers and checks AI-assisted work in this re
 | The spec template | `python3 .specify/scripts/python/resolve_template.py spec-template` prints the template Spec Kit will use. Check that your change is in it. |
 | The reference subsystem | `./gradlew build` (all tests pass), then the sim steps in the [README](../../README.md#quick-start-about-10-minutes-after-setup). Update spec 000 in the same PR. |
 | CI | Push the branch and open a PR: the workflow runs on it. Check the run's log, not just the green tick. |
-| Terminal deny rules | In a new chat, ask Copilot to run the blocked command. It must stop and ask you. Click **Skip**. |
+| Terminal approvals | In a fresh chat, ask Copilot to run a harmless command outside the deny patterns, under the team's actual permission and sandbox settings. Confirm it pauses for explicit approval, then click **Skip**. |
 | A hook (Phase 1) | Same as deny rules, but the command must be **blocked**, not just paused for approval. |
 
 ## Recipes

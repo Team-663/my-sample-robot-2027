@@ -247,9 +247,10 @@ Create `.vscode/mcp.json`:
 This is the hosted [frc-mcp](https://github.com/fikretyukselit/frc-mcp) server. Teams that want offline use can install it locally with brew or scoop and point to it instead.
 
 ### 5.5 Interim terminal safety (until Phase 1 hooks)
-This is already in the repo's `.vscode/settings.json` (Phase 0). It makes Copilot always ask before deploy-type commands and never run them automatically:
+This is already in the repo's `.vscode/settings.json` (Phase 0). Disable terminal-wide auto-approval so **every** terminal command requires human confirmation; the pattern-specific rules below are additional safeguards, not a complete allow/deny policy. VS Code's default approval behavior can otherwise auto-approve commands that do not match a deny pattern ([setting implementation](https://github.com/microsoft/vscode/blob/100ad34a3c09d80f1f442b5e0a94fc2e2b72a0a0/src/vs/workbench/contrib/terminalContrib/chatAgentTools/common/terminalChatAgentToolsConfiguration.ts#L41-L47), [upstream issue](https://github.com/microsoft/vscode/issues/286001)):
 ```json
 {
+  "chat.tools.terminal.enableAutoApprove": false,
   "chat.tools.terminal.autoApprove": {
     "/deploy/i": false,
     "/git push.*(--force|-f\\b)/": false,
@@ -257,7 +258,9 @@ This is already in the repo's `.vscode/settings.json` (Phase 0). It makes Copilo
   }
 }
 ```
-These rules only govern auto-approval. The real block comes from the `preToolUse` hooks added in Phase 1 ([VS Code hooks](https://code.visualstudio.com/docs/agent-customization/hooks)). Until then, every terminal command needs a human click, and nobody approves a deploy from chat.
+The disable setting requires confirmation; it does not itself block a command. Until Phase 1 `preToolUse` hooks provide a hard block ([VS Code hooks](https://code.visualstudio.com/docs/agent-customization/hooks)), never approve deploys or commands that write NetworkTables values on a live robot.
+
+**Verify the effective behavior manually:** in a fresh Copilot chat, request a harmless terminal command that does not match any deny pattern (for example, `pwd`). Under the team's actual VS Code permission and sandbox settings, confirm that execution pauses for explicit approval. Choose **Skip** to cancel it. If it runs without a prompt, stop using agent terminal commands and resolve the effective user, organization, permission, and sandbox settings before proceeding. Do not test this with deploy, force-push, or live-robot commands.
 
 ### 5.6 Push and open the PR
 ```sh
